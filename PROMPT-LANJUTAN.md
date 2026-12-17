@@ -4,7 +4,7 @@ Lampirkan zip terakhir ke chat AI baru, lalu paste teks di bawah.
 
 ---
 
-Lanjutkan project aplikasi "Dompetku" di zip terlampir. Jangan bikin ulang dari nol.
+Lanjutkan project aplikasi "Mizan" (dulu Dompetku; nama DB dan appId sengaja tetap) di zip terlampir. Jangan bikin ulang dari nol.
 
 Konteks:
 - Web app di `www/` (HTML, CSS, JS murni, tanpa framework), dibungkus jadi Android dengan Capacitor 8.
@@ -14,13 +14,13 @@ Konteks:
 
 Sudah selesai dan dites di browser: dashboard cash flow, input manual, scan bukti bayar, kategori custom + kata kunci, IndexedDB + migrasi dari localStorage, logo.
 
-Status Android:
-- [x] Folder `android/` (Capacitor 8, target SDK 36), ikon launcher dari logo
-- [x] Workflow GitHub Actions `.github/workflows/build-apk.yml`
-- [x] `PANDUAN.md` (build APK + upload Play Store), privacy policy di `play-store/`
-- [ ] Build APK belum pernah dijalankan. Kalau Gradle error, perbaiki dari log
-- [ ] Tes di HP Android asli (scan, pilih foto, backup/share, tombol back)
-- [ ] App ID masih `com.dompetku.app`, ganti sebelum upload ke Play Store
+Status v1.1 (versionCode 2):
+- [x] Capacitor 8, target SDK 36, workflow GitHub Actions, debug keystore tetap di `android/app/debug.keystore`
+- [x] Mode gelap (localStorage `mizan-theme`), safe area via `--safe-area-inset-*`, tombol Scan/Catat di zona jempol
+- [x] Splash screen, halaman Setelan dan Tentang (developer: IG @dedaneevaca)
+- [x] Pengingat harian via @capacitor/local-notifications (`db.rem = ["20:00"]`)
+- [ ] Sudah dites di browser dengan Capacitor di-mock. Notifikasi, status bar, dan tombol back belum dites di HP
+- [ ] App ID masih `com.dompetku.app`, putuskan sebelum upload ke Play Store
 
 Setelah mengubah `www/`, jalankan `npx cap sync android`.
 

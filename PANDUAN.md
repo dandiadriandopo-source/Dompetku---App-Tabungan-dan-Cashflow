@@ -1,4 +1,4 @@
-# Panduan Dompetku
+# Panduan Mizan
 
 ## A. Jadikan APK untuk dicoba di HP
 
@@ -6,10 +6,10 @@
 1. Extract zip ini. Buat repository baru di github.com (boleh Private).
 2. Upload **semua isi** folder `dompetku-app` ke repository itu, termasuk folder `.github` (folder ini kadang tersembunyi: di Mac tekan `Cmd + Shift + .`). Paling gampang pakai GitHub Desktop.
 3. Buka tab **Actions** > **Build APK**. Kalau belum jalan sendiri, klik **Run workflow**. Tunggu sampai centang hijau.
-4. Buka hasil run itu, di bagian **Artifacts** download **Dompetku-APK**. Di dalamnya ada `app-debug.apk`.
+4. Buka hasil run itu, di bagian **Artifacts** download **Mizan-APK**. Di dalamnya ada `app-debug.apk`.
 5. Kirim APK ke HP Android, buka, izinkan "Install dari sumber ini".
 
-Catatan: APK debug dari GitHub bisa beda tanda tangan tiap build. Kalau harus uninstall dulu untuk pasang versi baru, **backup data dulu** (menu Kategori > Unduh backup), karena uninstall menghapus data.
+Catatan: mulai versi 1.1, APK debug memakai kunci tetap (`android/app/debug.keystore`), jadi update bisa langsung ditimpa. Khusus pindah dari versi 1.0 ke 1.1, **backup data dulu**, uninstall, install 1.1, lalu Pulihkan backup.
 
 ### Cara 2: lewat Android Studio
 1. Install Node.js 22 dan Android Studio versi terbaru.

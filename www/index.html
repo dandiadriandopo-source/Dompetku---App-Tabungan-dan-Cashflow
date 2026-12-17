@@ -6,20 +6,23 @@
 <meta name="theme-color" content="#f4f5f8">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Dompetku</title>
+<title>Mizan</title>
+<script>try{const t=localStorage.getItem('mizan-theme');if(t=='dark'||(t!='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch{}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="splash"><img src="logo.png" alt="" width="104" height="104"><b>Mizan</b><span>Catat, seimbangkan, tenang.</span></div>
+<div id="statusbg"></div>
 <div class="wrap">
   <header class="top">
-    <div class="logo"><img src="logo.png" alt="" width="36" height="36">Dompetku</div>
+    <div class="logo"><img src="logo.png" alt="" width="36" height="36">Mizan</div>
     <nav class="nav" id="nav"></nav>
-    <div class="cta"><button class="soft white" data-scan>Scan</button><button class="add" data-add>+ Catat</button></div>
+    <div class="cta" id="cta"><button class="soft white" data-scan><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Scan struk</button><button class="add" data-add><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Catat</button></div>
   </header>
-  <div class="bar-month">
+  <div class="bar-month" id="barmonth">
     <h1 id="title">Dashboard</h1>
     <div class="month">
       <button data-month="-1" aria-label="Bulan sebelumnya">‹</button>
