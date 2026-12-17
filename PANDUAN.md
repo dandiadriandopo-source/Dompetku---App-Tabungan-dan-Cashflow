@@ -32,3 +32,11 @@ Catatan: mulai versi 1.1, APK debug memakai kunci tetap (`android/app/debug.keys
 - OCR jalan di HP, gratis, tanpa internet, gambar tidak dikirim ke mana pun.
 - Paling bagus untuk screenshot (QRIS, e-wallet, m-banking) dan struk cetak yang difoto terang dan lurus. Tulisan tangan atau struk pudar kemungkinan harus diisi manual.
 - Kategori ditebak dari kata kunci. Tambah kata kunci sendiri di menu **Kategori > Kata kunci**.
+
+## D. Fitur baru v1.2 (cara pakai singkat)
+- **Tombol logo di tengah**: Foto struk (kamera), Scan dari galeri, Catat manual, Transaksi berulang.
+- **Transaksi berulang**: Setelan > Transaksi berulang > Tambah. Sesudah itu cukup tekan Catat (di Dashboard bagian "Belum dicatat", atau lewat tombol tengah). Ubah nominal di sini kalau harga berganti; catatan lama tidak ikut berubah.
+- **Target tabungan**: tab Tabungan > Atur target. Berlaku mulai bulan yang sedang dibuka dan seterusnya.
+- **Kata kunci kategori**: Setelan > Kategori > Ubah.
+- **Notifikasi**: Setelan > Isi dan suara notifikasi. Setelah update ke 1.2, kalau tes kamera/notifikasi gagal di HP, cek izin Kamera dan Notifikasi di Pengaturan HP > Aplikasi > Mizan.
+- Versi 1.2 memakai kunci debug yang sama, jadi APK bisa langsung menimpa 1.1 tanpa uninstall. Backup dulu tetap disarankan.

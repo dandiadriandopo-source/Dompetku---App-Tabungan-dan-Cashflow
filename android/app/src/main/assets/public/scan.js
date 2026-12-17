@@ -38,8 +38,9 @@ function findDate(text,today){
   return out.size==1?[...out][0]:null;
 }
 function findCategory(text,cats){
-  const t=' '+text.toLowerCase().replace(/[^a-z0-9]+/g,' ')+' ';
-  const score=cats.map(c=>({id:c.id,n:(c.kw??KW[c.id]??'').split(',').map(k=>k.trim().toLowerCase()).filter(k=>k&&t.includes(' '+k+' ')).length})).sort((a,b)=>b.n-a.n);
+  const norm=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const t=' '+norm(text)+' ';
+  const score=cats.map(c=>({id:c.id,n:(c.kw??KW[c.id]??'').split(',').map(norm).filter(k=>k&&t.includes(' '+k+' ')).length})).sort((a,b)=>b.n-a.n);
   return score[0]?.n&&score[0].n>(score[1]?.n||0)?score[0].id:null;
 }
 function parseReceipt(text,cats,today){
@@ -51,7 +52,7 @@ let ocrWorker=null;
 function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)})}
 async function prepare(file){
   const bmp=await createImageBitmap(file);
-  const k=Math.min(2,Math.max(1,1400/bmp.width),2400/bmp.height);
+  const k=Math.min(2,Math.max(1,1400/bmp.width),2400/Math.max(bmp.width,bmp.height),Math.sqrt(4.5e6/(bmp.width*bmp.height))); // foto kamera 12MP+ diperkecil supaya OCR tidak lambat
   const c=document.createElement('canvas');c.width=bmp.width*k;c.height=bmp.height*k;
   const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.filter='grayscale(1)';x.drawImage(bmp,0,0,c.width,c.height);bmp.close();return c;
 }
