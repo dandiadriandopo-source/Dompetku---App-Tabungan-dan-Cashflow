@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f5f8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Dompetku</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><img src="logo.png" alt="" width="36" height="36">Dompetku</div>
+    <nav class="nav" id="nav"></nav>
+    <div class="cta"><button class="soft white" data-scan>Scan</button><button class="add" data-add>+ Catat</button></div>
+  </header>
+  <div class="bar-month">
+    <h1 id="title">Dashboard</h1>
+    <div class="month">
+      <button data-month="-1" aria-label="Bulan sebelumnya">‹</button>
+      <input type="month" id="month" aria-label="Pilih bulan">
+      <button data-month="1" aria-label="Bulan berikutnya">›</button>
+    </div>
+  </div>
+  <main id="view"></main>
+</div>
+<dialog id="dlg">
+  <form id="form">
+    <div class="h"><h2 id="ftitle"></h2><button type="button" class="x" data-close aria-label="Tutup">✕</button></div>
+    <div id="scaninfo" hidden><img id="preview" alt="Bukti bayar"><p id="scanmsg"></p></div>
+    <div class="seg full" id="types"></div>
+    <label>Nominal (Rp)<input id="amt" inputmode="numeric" placeholder="0" required></label>
+    <label id="catwrap">Kategori<select id="cat"></select></label>
+    <label>Tanggal<input type="date" id="date" required></label>
+    <label>Catatan (opsional)<input id="note" maxlength="100" placeholder="Misal: makan siang"></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="primary">Simpan</button>
+  </form>
+</dialog>
+<input type="file" id="scanfile" accept="image/*" hidden>
+<dialog id="busy"><div class="spin"></div><b>Membaca bukti bayar...</b><p class="muted">Diproses di perangkatmu, gambar tidak dikirim ke mana pun.</p><button class="soft" id="cancel">Batal, isi manual</button></dialog>
+<script src="scan.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

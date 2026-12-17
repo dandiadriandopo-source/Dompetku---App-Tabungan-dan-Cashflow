@@ -1,0 +1,34 @@
+# Panduan Dompetku
+
+## A. Jadikan APK untuk dicoba di HP
+
+### Cara 1: lewat GitHub (tanpa install apa-apa)
+1. Extract zip ini. Buat repository baru di github.com (boleh Private).
+2. Upload **semua isi** folder `dompetku-app` ke repository itu, termasuk folder `.github` (folder ini kadang tersembunyi: di Mac tekan `Cmd + Shift + .`). Paling gampang pakai GitHub Desktop.
+3. Buka tab **Actions** > **Build APK**. Kalau belum jalan sendiri, klik **Run workflow**. Tunggu sampai centang hijau.
+4. Buka hasil run itu, di bagian **Artifacts** download **Dompetku-APK**. Di dalamnya ada `app-debug.apk`.
+5. Kirim APK ke HP Android, buka, izinkan "Install dari sumber ini".
+
+Catatan: APK debug dari GitHub bisa beda tanda tangan tiap build. Kalau harus uninstall dulu untuk pasang versi baru, **backup data dulu** (menu Kategori > Unduh backup), karena uninstall menghapus data.
+
+### Cara 2: lewat Android Studio
+1. Install Node.js 22 dan Android Studio versi terbaru.
+2. Di folder project: `npm install`, lalu `npx cap sync android`, lalu `npx cap open android`.
+3. Colok HP (USB debugging aktif), klik tombol Run.
+
+## B. Upload ke Play Store
+1. **Ganti App ID dulu.** Sekarang `com.dompetku.app`. ID ini permanen setelah terbit dan harus unik. Ganti jadi misalnya `com.namakamu.dompetku` di `capacitor.config.json` dan `android/app/build.gradle` (`applicationId`).
+2. Di Android Studio: **Build > Generate Signed App Bundle / APK > Android App Bundle**, buat keystore baru. **Simpan file keystore dan password-nya baik-baik**, dipakai untuk update. Hasilnya file `.aab`.
+3. Daftar di https://play.google.com/console (biaya satu kali USD 25, perlu verifikasi identitas).
+4. Akun **personal** baru wajib closed testing dulu: minimal 12 tester selama 14 hari berturut-turut, baru bisa ajukan rilis publik.
+5. Siapkan:
+   - Ikon 512x512: sudah ada di `play-store/icon-512.png`
+   - Feature graphic 1024x500 dan minimal 2 screenshot HP
+   - URL privacy policy: isi email kamu di `play-store/privacy-policy.html`, lalu online-kan (GitHub Pages atau Netlify)
+   - Isi form Data safety, content rating, dan deklarasi fitur finansial di Play Console sesuai kondisi aplikasi
+6. Setiap kirim update, naikkan `versionCode` di `android/app/build.gradle`.
+
+## C. Cara kerja scan
+- OCR jalan di HP, gratis, tanpa internet, gambar tidak dikirim ke mana pun.
+- Paling bagus untuk screenshot (QRIS, e-wallet, m-banking) dan struk cetak yang difoto terang dan lurus. Tulisan tangan atau struk pudar kemungkinan harus diisi manual.
+- Kategori ditebak dari kata kunci. Tambah kata kunci sendiri di menu **Kategori > Kata kunci**.
