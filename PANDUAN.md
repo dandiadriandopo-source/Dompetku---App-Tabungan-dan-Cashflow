@@ -40,3 +40,10 @@ Catatan: mulai versi 1.1, APK debug memakai kunci tetap (`android/app/debug.keys
 - **Kata kunci kategori**: Setelan > Kategori > Ubah.
 - **Notifikasi**: Setelan > Isi dan suara notifikasi. Setelah update ke 1.2, kalau tes kamera/notifikasi gagal di HP, cek izin Kamera dan Notifikasi di Pengaturan HP > Aplikasi > Mizan.
 - Versi 1.2 memakai kunci debug yang sama, jadi APK bisa langsung menimpa 1.1 tanpa uninstall. Backup dulu tetap disarankan.
+
+## E. Input suara (v1.3)
+- **Tahan** tombol logo di tengah, bicara ("beli kopi lima belas ribu"), **lepas**. Geser ke atas sebelum melepas untuk membatalkan. **Ketuk sebentar** tetap membuka menu.
+- Alternatif tanpa menahan: menu tengah > Catat dengan suara > bicara > Selesai.
+- Hasil selalu muncul di form untuk dicek. Transaksi baru tersimpan setelah kamu menekan Simpan.
+- Pertama kali, Android meminta izin mikrofon; setelah setuju, tahan tombol sekali lagi.
+- Kalau muncul "butuh internet": paket bahasa Indonesia offline belum terpasang. Unduh di Pengaturan HP > Google > Layanan Ucapan / Bahasa.

@@ -1,9 +1,9 @@
 // Membaca bukti bayar: OCR di perangkat (tanpa internet), lalu parsing nominal, tanggal, kategori.
-const KW={c0:'ayam,gepuk,geprek,nasi,bakso,mie,sate,soto,warung,resto,cafe,kafe,kopi,coffee,teh,food,gofood,grabfood,shopeefood,kfc,mcd,bakery,roti,martabak,seblak,padang,makan,minum',
-c1:'gojek,goride,gocar,grab,maxim,pertamina,pertalite,pertamax,spbu,bensin,parkir,tol,krl,mrt,transjakarta,kai,tiket kereta',
-c2:'pln,listrik,token,pdam,indihome,telkomsel,pulsa,paket data,internet,wifi,bpjs,xl axiata,indosat,cicilan',
-c3:'indomaret,alfamart,alfamidi,superindo,hypermart,tokopedia,shopee,lazada,supermarket,minimarket,toko',
-c4:'bioskop,cinema,xxi,cgv,netflix,spotify,steam,game,karaoke,youtube premium'};
+const KW={c0:'ayam,gepuk,geprek,nasi,bakso,mie,sate,soto,warung,resto,cafe,kafe,kopi,coffee,teh,food,gofood,grabfood,shopeefood,kfc,mcd,bakery,roti,martabak,seblak,padang,makan,minum,sarapan,jajan,snack,cemilan,boba,ngopi,es teh,galon',
+c1:'gojek,goride,gocar,grab,maxim,pertamina,pertalite,pertamax,spbu,bensin,bbm,parkir,tol,etoll,krl,mrt,transjakarta,kai,tiket kereta,ojek,ojol,taksi,taxi,angkot,bus,kereta,ongkos',
+c2:'pln,listrik,token,pdam,air,indihome,telkomsel,pulsa,paket data,internet,wifi,bpjs,xl axiata,indosat,cicilan,tagihan,kos,kontrakan,sewa,asuransi',
+c3:'indomaret,alfamart,alfamidi,superindo,hypermart,tokopedia,shopee,lazada,supermarket,minimarket,toko,belanja,sembako,kebutuhan,sabun,sampo,deterjen,pasar,baju,sepatu,celana',
+c4:'bioskop,cinema,xxi,cgv,netflix,spotify,steam,game,karaoke,youtube premium,nonton,film,konser,wisata,liburan,hiburan'};
 const BLN={jan:1,feb:2,peb:2,mar:3,apr:4,mei:5,may:5,jun:6,jul:7,agu:8,agt:8,ags:8,aug:8,sep:9,okt:10,oct:10,nov:11,nop:11,des:12,dec:12};
 function moneyIn(line){
   const out=[];
@@ -39,8 +39,10 @@ function findDate(text,today){
 }
 function findCategory(text,cats){
   const norm=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-  const t=' '+norm(text)+' ';
-  const score=cats.map(c=>({id:c.id,n:(c.kw??KW[c.id]??'').split(',').map(norm).filter(k=>k&&t.includes(' '+k+' ')).length})).sort((a,b)=>b.n-a.n);
+  const t=' '+norm(text)+' ',toks=norm(text).split(' ');
+  // kata kunci satu kata juga cocok dengan imbuhan ringan (makan -> makanan, parkir -> parkiran); frasa harus persis
+  const hit=k=>k.includes(' ')?t.includes(' '+k+' '):toks.some(w=>w==k||(k.length>=4&&w.startsWith(k)&&w.length-k.length<=3));
+  const score=cats.map(c=>({id:c.id,n:(c.kw??KW[c.id]??'').split(',').map(norm).filter(k=>k&&hit(k)).length})).sort((a,b)=>b.n-a.n);
   return score[0]?.n&&score[0].n>(score[1]?.n||0)?score[0].id:null;
 }
 function parseReceipt(text,cats,today){

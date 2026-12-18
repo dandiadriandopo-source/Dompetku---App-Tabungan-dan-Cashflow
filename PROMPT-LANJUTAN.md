@@ -8,11 +8,19 @@ Lanjutkan project aplikasi "Mizan" (dulu Dompetku; nama DB dan appId sengaja tet
 
 Konteks:
 - Web app di `www/` (HTML, CSS, JS murni, tanpa framework), dibungkus jadi Android dengan Capacitor 8.
-- `www/app.js` = inti (IndexedDB, dashboard, transaksi + pencarian, form catat, scan flow, event). `www/fitur.js` = fitur tambahan (menu tengah, transaksi berulang, target tabungan, editor kategori, ukuran font, notifikasi custom, Setelan) dan **boot aplikasi di baris paling bawah**, jadi harus dimuat terakhir. Pola: `ACTS[nama]` untuk tombol `data-act`, `FORMS[idForm]` untuk submit form.
+- `www/app.js` = inti (IndexedDB, dashboard, transaksi + pencarian, form catat, scan flow, event). `www/speech-parse.js` = parser ucapan Indonesia -> transaksi (murni fungsi, diuji di Node). `www/voice.js` = controller input suara (press-and-hold pada `#fab`, overlay, preview lewat form `#dlg`). `www/fitur.js` = fitur tambahan (menu tengah, transaksi berulang, target tabungan, editor kategori, ukuran font, notifikasi custom, Setelan) dan **boot aplikasi di baris paling bawah**, jadi harus dimuat terakhir. Pola: `ACTS[nama]` untuk tombol `data-act`, `FORMS[idForm]` untuk submit form.
 - IndexedDB: db `dompetku`, store `kv`, key `dompetku-v1`, bentuk `{cats:[{id,name,color,kw?}], tx:[{id,type,amt,date,note,cat,rid?}], rem?:["20:00"], rec?:[{id,name,type,amt,every:'day'|'month',day?,cat?}], goals?:[{from:'YYYY-MM',amt}], notif?:{title,body,sound}}`. Semua field setelah `tx` opsional supaya data lama tetap valid. `valid()` dipakai juga untuk impor backup.
 - `www/scan.js` OCR offline (Tesseract.js di `www/vendor/`, bahasa `ind`) + parser nominal, tanggal, kategori. Kalau ragu, field dikosongkan dan user isi sendiri. Hasil scan selalu direview user sebelum disimpan.
 - Desain: #2563eb, background #f4f5f8, kartu putih radius 19px, pill. UI bahasa Indonesia. Ikon: SVG inline satu gaya (garis 1.7, ujung bulat) di objek `ICON` di app.js. Di HP: tab bawah 4 item + tombol logo di tengah yang membuka popup (Foto struk, Scan dari galeri, Catat manual, Transaksi berulang). Di desktop: nav teks di header.
 - Catatan: `prompt()` bawaan WebView Capacitor tidak mengisi nilai awal, jadi jangan dipakai untuk edit. Pakai dialog sendiri (contoh: `#catdlg`).
+
+Status v1.3 (versionCode 4):
+- [x] Input suara: tahan tombol logo (>=380 ms) untuk bicara, lepas untuk proses, geser ke atas untuk batal; ketuk sebentar tetap membuka menu; mode ketuk lewat menu "Catat dengan suara" (aksesibilitas). Backend: plugin native `android/app/src/main/java/com/dompetku/app/MizanSpeechPlugin.java` (SpeechRecognizer id-ID, izin RECORD_AUDIO, `<queries>` RecognitionService), cadangan Web Speech API untuk browser. Hasil SELALU lewat preview, simpan hanya setelah user menekan Simpan.
+- [x] Parser: nominal kata/angka/slang (15 ribu, 15k, lima belas rebu, 2,5 juta, satu juta lima ratus), tanggal (kemarin, tanggal 5 desember, 2 hari lalu), jenis (4 tipe Mizan), kategori lewat `findCategory` (kini cocok imbuhan ringan). Ambigu = dikosongkan + pesan, bukan ditebak. Struktur data transaksi TIDAK berubah (tidak ada metode bayar/kategori pemasukan di model).
+- [x] Tombol back Android lewat `window.__mizanBack()` dipanggil dari `MainActivity` (tutup suara/dialog/menu/sub-halaman dulu)
+- [x] UI: hero cash flow + kartu pemasukan/pengeluaran, transisi halaman, angka tween, grafik animasi, dialog jadi bottom sheet di HP, toast sukses + Batalkan, pengaman ketuk ganda setelah simpan, tombol tengah 62px
+- [ ] BELUM dikompilasi/dites di HP: plugin Java (tidak ada Android SDK di sandbox), izin mikrofon runtime, SpeechRecognizer id-ID, paket offline, `Capacitor.Plugins.MizanSpeech.addListener` untuk teks sementara/level suara (kalau gagal, suara tetap jalan tanpa teks live)
+- [ ] iPhone: belum dikerjakan (Web Speech API cadangan sudah ada, tapi proyek iOS belum dibuat)
 
 Status v1.2 (versionCode 3):
 - [x] Transaksi berulang (harian/bulanan), satu tombol Catat, ada Batalkan, penanda "Sudah dicatat"

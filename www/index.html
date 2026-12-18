@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#f4f5f8">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mizan">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Mizan</title>
 <script>try{const t=localStorage.getItem('mizan-theme');if(t=='dark'||(t!='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch{}try{const f=+localStorage.getItem('mizan-fs');if(f>=.8&&f<=1.6)document.documentElement.style.setProperty('--fs',f)}catch{}</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -20,7 +22,7 @@
   <header class="top">
     <div class="logo"><img src="logo.png" alt="" width="36" height="36">Mizan</div>
     <nav class="nav" id="nav"></nav>
-    <div class="cta" id="cta"><button class="soft white" data-scan><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Scan struk</button><button class="add" data-add><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Catat</button></div>
+    <div class="cta" id="cta"><button class="soft white" data-act="voice" aria-label="Catat dengan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>Suara</button><button class="soft white" data-scan><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Scan struk</button><button class="add" data-add><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Catat</button></div>
   </header>
   <div class="bar-month" id="barmonth">
     <div class="tl"><button class="soft" id="back" data-view="pref" hidden>‹ Setelan</button><h1 id="title">Dashboard</h1></div>
@@ -40,15 +42,29 @@
   <button role="menuitem" style="--i:1" data-act="gal"><i class="ic" id="ic-gal"></i>Scan dari galeri</button>
   <button role="menuitem" style="--i:2" data-add><i class="ic" id="ic-pen"></i>Catat manual</button>
   <button role="menuitem" style="--i:3" data-act="quick"><i class="ic" id="ic-rec"></i>Transaksi berulang</button>
+  <button role="menuitem" style="--i:4" data-act="voice"><i class="ic" id="ic-mic"></i>Catat dengan suara</button>
+</div>
+<div id="vscrim"></div>
+<div id="voice" role="status" aria-live="polite" hidden>
+  <div class="vcard">
+    <div class="vwave" id="vwave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="vload" aria-hidden="true"><i></i><i></i><i></i></div>
+    <b id="vstate"></b>
+    <p id="vtext" class="ph"></p>
+    <small id="vhint"></small>
+    <div class="vacts" id="vacts"></div>
+  </div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <dialog id="dlg">
   <form id="form">
     <div class="h"><h2 id="ftitle"></h2><button type="button" class="x" data-close aria-label="Tutup">✕</button></div>
+    <div id="voiceinfo" class="vinfo" hidden><small>Terdengar</small><b id="vheard"></b><p id="vmsg"></p></div>
     <div id="scaninfo" hidden><img id="preview" alt="Bukti bayar"><p id="scanmsg"></p></div>
     <div class="seg full" id="types"></div>
     <label>Nominal (Rp)<input id="amt" class="money" inputmode="numeric" placeholder="0" required></label>
+    <div class="chips" id="amtchips"></div>
     <label id="catwrap">Kategori<input type="search" id="catq2" placeholder="Cari kategori..." hidden><select id="cat"></select></label>
     <label>Tanggal<input type="date" id="date" required></label>
     <label>Catatan (opsional)<input id="note" maxlength="100" placeholder="Misal: makan siang"></label>
@@ -102,7 +118,9 @@
 <input type="file" id="camfile" accept="image/*" capture="environment" hidden>
 <dialog id="busy"><div class="spin"></div><b>Membaca bukti bayar...</b><p class="muted">Diproses di perangkatmu, gambar tidak dikirim ke mana pun.</p><button class="soft" id="cancel">Batal, isi manual</button></dialog>
 <script src="scan.js"></script>
+<script src="speech-parse.js"></script>
 <script src="app.js"></script>
+<script src="voice.js"></script>
 <script src="fitur.js"></script>
 </body>
 </html>

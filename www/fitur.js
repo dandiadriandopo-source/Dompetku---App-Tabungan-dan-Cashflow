@@ -2,7 +2,7 @@
 
 /* ===== Menu tengah (tombol logo) ===== */
 function closeFab(){$('#fabmenu').classList.remove('on');$('#scrim').classList.remove('on');$('#fabmenu').setAttribute('aria-hidden','true');const f=$('#fab');if(f){f.classList.remove('open');f.setAttribute('aria-expanded','false')}}
-ACTS.fab=()=>{const m=$('#fabmenu');if(m.classList.contains('on'))return closeFab();m.classList.add('on');$('#scrim').classList.add('on');m.setAttribute('aria-hidden','false');const f=$('#fab');f.classList.add('open');f.setAttribute('aria-expanded','true')};
+ACTS.fab=()=>{if(Voice.active())return;const m=$('#fabmenu');if(m.classList.contains('on'))return closeFab();m.classList.add('on');$('#scrim').classList.add('on');m.setAttribute('aria-hidden','false');const f=$('#fab');f.classList.add('open');f.setAttribute('aria-expanded','true')};
 ACTS.cam=()=>{$('#camfile').value='';$('#camfile').click()};
 ACTS.gal=()=>{$('#scanfile').value='';$('#scanfile').click()};
 ACTS.quick=()=>openQuick();
@@ -149,14 +149,28 @@ function prefView(){const t=themePref(),r=db.rem||[],n=notif(),fs=getFs();return
  ${card('Ukuran tulisan',`<div class="fsrow"><span class="muted">A</span><input type="range" id="fs" min="80" max="160" step="5" value="${Math.round(fs*100)}" aria-label="Ukuran tulisan"><span style="font-size:1.4em" class="muted">A</span></div>
   <div class="seg" style="margin-top:10px">${[[.9,'Kecil'],[1,'Normal'],[1.15,'Besar'],[1.3,'Sangat besar']].map(([v,l])=>`<button data-act="fs" data-v="${v}" class="${Math.abs(fs-v)<.01?'on':''}">${l}</button>`).join('')}</div>
   <div class="fsprev"><b>Makan siang</b><span>Hari ini · <em id="fsval">${Math.round(fs*100)}%</em></span><b class="neg">-Rp25.000</b></div>`)}
+ ${card('Input suara',`<p class="muted" style="margin:0 0 10px">Tahan tombol logo di tengah, bicara, lalu lepas. Contoh: “beli kopi lima belas ribu”, “terima gaji tujuh juta”. Hasilnya selalu ditampilkan dulu untuk kamu cek sebelum disimpan.</p>
+  <label class="chk"><input type="checkbox" ${Voice.offlinePref()?'checked':''} data-act="voiceoffline" aria-label="Utamakan pengenalan suara offline"><span>Utamakan pengenalan suara offline<small>Kalau paket bahasa Indonesia offline terpasang di HP, suara diproses di perangkat. Kalau tidak, Android bisa memakai layanan Google lewat internet.</small></span></label>
+  <p class="muted" style="margin:10px 0 0">Status: <b id="vstatus">memeriksa…</b></p>`)}
  ${card('Pengingat catat keuangan',`<form class="inline" id="remform"><input type="time" id="remtime" value="20:00" aria-label="Jam pengingat" required><button class="add">Tambah</button></form>${r.map(x=>`<div class="row"><div class="d"><b>${x}</b><span>Setiap hari</span></div><button data-act="remdel" data-v="${x}" aria-label="Hapus pengingat ${x}">✕</button></div>`).join('')||'<p class="muted">Belum ada pengingat.</p>'}${native()?'':'<p class="muted">Notifikasi hanya muncul di aplikasi Android.</p>'}`)}
  ${card('Isi dan suara notifikasi',`<form id="notifform"><label>Judul<input id="ntitle" maxlength="60" value="${esc(n.title)}"></label><label>Kalimat pesan<input id="nbody" maxlength="140" value="${esc(n.body)}"></label>
   <label>Suara<div class="inline"><select id="nsound">${SOUNDS.map(([k,v])=>`<option value="${k}" ${n.sound==k?'selected':''}>${v}</option>`).join('')}</select><button type="button" class="soft" data-act="nplay" aria-label="Dengarkan suara" style="padding:0 14px">${svg(ICON.play)}</button></div></label>
   <div class="nprev" id="nprev">${nprev()}</div><div class="acts" style="margin-top:12px"><button class="primary" style="flex:1;margin:0">Simpan</button>${native()?'<button type="button" class="soft" data-act="ntest" style="height:44px">Tes notifikasi</button>':''}</div></form>`)}
  ${card('Backup data',`<p class="muted">Data tersimpan di perangkat ini saja. Backup rutin supaya aman kalau ganti HP atau data browser terhapus.</p><div class="acts"><button class="soft" id="export">Unduh backup</button><button class="soft" id="import">Pulihkan backup</button><input type="file" id="file" accept=".json,application/json" hidden></div><div class="h" style="margin:22px 0 4px"><h2>Coba aplikasinya</h2></div><p class="muted">Isi data contoh di bulan ini, atau hapus semua untuk mulai dari nol.</p><div class="acts"><button class="soft" id="demo">Isi data contoh</button><button class="soft neg" id="wipe">Hapus semua data</button></div>`)}</div>`}
 
+/* ===== Tombol back Android: tutup dulu yang terbuka, baru keluar ===== */
+window.__mizanBack=()=>{
+ if(Voice.active()){Voice.cancel();return true}
+ const ds=[...document.querySelectorAll('dialog[open]')];
+ if(ds.length){const d=ds[ds.length-1];if(d.id=='busy')$('#cancel').click();else d.close();return true}
+ if($('#fabmenu').classList.contains('on')){closeFab();return true}
+ if(['set','rec','about'].includes(view)){view='pref';render();return true}
+ if(view!='home'){view='home';render();return true}
+ return false};
+new MutationObserver(()=>{const e=$('#vstatus');if(e&&e.textContent=='memeriksa…')Voice.status().then(t=>{const x=$('#vstatus');if(x)x.textContent=t})}).observe($('#view'),{childList:true});
+
 /* ===== Boot ===== */
-for(const[k,v]of[['cam','cam'],['gal','gal'],['pen','pen'],['rec','rec']])$('#ic-'+k).innerHTML=svg(ICON[v]);
+for(const[k,v]of[['cam','cam'],['gal','gal'],['pen','pen'],['rec','rec'],['mic','mic']])$('#ic-'+k).innerHTML=svg(ICON[v]);
 applyTheme();
 load().then(ok=>{if(ok){render();if(db.rem?.length)syncReminders()}setTimeout(()=>$('#splash')?.classList.add('gone'),ok?1400:0)});
 if('serviceWorker' in navigator&&!window.Capacitor?.isNativePlatform?.()&&location.protocol!='file:')navigator.serviceWorker.register('sw.js');
