@@ -47,3 +47,9 @@ Catatan: mulai versi 1.1, APK debug memakai kunci tetap (`android/app/debug.keys
 - Hasil selalu muncul di form untuk dicek. Transaksi baru tersimpan setelah kamu menekan Simpan.
 - Pertama kali, Android meminta izin mikrofon; setelah setuju, tahan tombol sekali lagi.
 - Kalau muncul "butuh internet": paket bahasa Indonesia offline belum terpasang. Unduh di Pengaturan HP > Google > Layanan Ucapan / Bahasa.
+
+## F. Anggaran, kunci PIN, backup otomatis (v1.4)
+- **Anggaran**: Setelan > Anggaran per kategori > Atur. Berlaku dari bulan yang dibuka ke depan. Kamu diberi tahu saat pengeluaran mencapai 80% dan 100%.
+- **Kunci PIN**: Setelan > Keamanan > Aktifkan kunci PIN (4 atau 6 digit). Sidik jari bisa diaktifkan setelahnya, PIN tetap jadi cadangan. Lupa PIN tidak bisa dipulihkan: satu-satunya jalan adalah menghapus data lalu memulihkan dari backup.
+- **Backup otomatis**: Setelan > Backup otomatis > Pilih folder backup (pilih folder yang bisa kamu akses dari komputer / Google Drive). Cek sesekali bahwa file `mizan-auto-...json` benar-benar muncul di sana.
+- Pengaturan kunci dan backup tidak ikut file backup; setelah memulihkan di HP baru, atur ulang PIN.

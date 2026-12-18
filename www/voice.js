@@ -25,7 +25,7 @@ const Voice=(()=>{
   on('partial',d=>cb.partial?.(d?.text||''));on('level',d=>cb.level?.(+d?.value||0));
  }
  const hasPerm=async k=>k=='native'?!!(await call('hasPermission')).granted:true;
- const askPerm=async k=>k=='native'?!!(await call('askPermission')).granted:true;
+ const askPerm=async k=>{if(k!='native')return true;AppLock.holdOff(60);return !!(await call('askPermission')).granted};
  function nativeSeg(){
   bindNativeEvents();
   return{promise:call('start',{lang:'id-ID',offline:offlinePref()}).then(r=>({text:(r?.text||'').trim()})),stop:()=>call('stop').catch(()=>{}),cancel:()=>call('cancel').catch(()=>{})};
