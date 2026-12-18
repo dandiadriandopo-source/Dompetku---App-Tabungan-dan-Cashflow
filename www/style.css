@@ -284,3 +284,9 @@ svg.chart.anim .bar{transform-box:fill-box;transform-origin:50% 100%;animation:g
 @media(min-width:861px){#voice{bottom:40px}}
 @media(prefers-reduced-motion:reduce){#view.enter>*,#view.enter .grid>*,#view.enter .stack>*,svg.chart.anim *,.fab::before,.fab::after,.vwave i,.vload i,#voice,#vscrim{animation:none!important;transition:none!important}}
 #toast{width:max-content}
+
+/* v1.3.1 */
+#voice:not([data-state=listening]) #vtext{display:none}
+.chk input{-webkit-appearance:none;appearance:none;width:22px;height:22px;flex:none;border-radius:7px;border:2px solid var(--m);background:transparent;padding:0;margin:2px 0 0;position:relative}
+.chk input:checked{background:var(--b);border-color:var(--b)}
+.chk input:checked::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
