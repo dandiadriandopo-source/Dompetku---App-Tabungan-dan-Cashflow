@@ -56,7 +56,7 @@ const Voice=(()=>{
   audio:'Mikrofon tidak bisa dipakai. Tutup aplikasi lain yang sedang memakai mikrofon.',
   busy:'Pengenalan suara masih sibuk. Tunggu sebentar lalu coba lagi.',
   language_unsupported:'Bahasa Indonesia belum tersedia untuk pengenalan suara di HP ini. Unduh paket bahasanya di pengaturan Google.',
-  language_unavailable:'Paket bahasa Indonesia belum terunduh. Unduh di pengaturan Google lalu coba lagi.'
+  language_unavailable:'Paket bahasa Indonesia offline belum terunduh di HP ini. Unduh di Pengaturan HP > Google > Layanan Ucapan > Bahasa offline.'
  };
  function fabClass(){const f=el('fab');if(!f)return;f.classList.toggle('pressing',V.state=='pressing');f.classList.toggle('listening',V.state=='listening');
   f.setAttribute('aria-label',V.state=='listening'?'Mizan sedang mendengarkan':'Catat baru. Tekan lama untuk bicara')}
@@ -84,7 +84,12 @@ const Voice=(()=>{
  function fail(code){
   clearTimeout(V.timer);clearTimeout(V.proc);V.segId++;try{V.seg?.cancel()}catch{}V.seg=null;V.down=false;V.busy=false;V.state='error';fabClass();
   const msg=ERR[code]||'Pengenalan suara gagal. Coba lagi atau catat manual.';
-  show('error','Suara tidak tertangkap',msg,{int:true,acts:'<button class="soft" data-act="voiceManual">Catat manual</button><button class="add" data-act="voiceRetry">Coba lagi</button>'});
+  const langErr=code=='language_unavailable'||code=='language_unsupported'||code=='network';
+  // Paket offline belum ada: tawarkan layanan online Google, hanya dengan persetujuan user (audio dikirim ke Google)
+  const acts=langErr&&offlinePref()
+   ?'<button class="soft" data-act="voiceManual">Catat manual</button><button class="add" data-act="voiceOnline">Pakai internet</button>'
+   :'<button class="soft" data-act="voiceManual">Catat manual</button><button class="add" data-act="voiceRetry">Coba lagi</button>';
+  show('error','Suara tidak tertangkap',msg+(langErr&&offlinePref()?' Atau pakai layanan Google lewat internet (suara dikirim ke Google, bisa dimatikan lagi di Setelan).':''),{int:true,acts});
   setText('');haptic(30);
  }
  function cancel(){clearTimeout(V.timer);V.segId++;try{V.seg?.cancel()}catch{}reset()}
@@ -196,6 +201,7 @@ const Voice=(()=>{
  ACTS.voiceDone=()=>release();
  ACTS.voiceCancel=()=>cancel();
  ACTS.voiceRetry=()=>{reset();begin('tap')};
+ ACTS.voiceOnline=()=>{try{localStorage.setItem('mizan-voice-offline','0')}catch{}reset();begin('tap')};
  ACTS.voiceManual=()=>{reset();open_(null,'expense')};
  ACTS.pickamt=b=>{$('#amt').value=(+b.dataset.v).toLocaleString('id-ID')};
  ACTS.voiceoffline=()=>{try{localStorage.setItem('mizan-voice-offline',offlinePref()?'0':'1')}catch{}render()};
