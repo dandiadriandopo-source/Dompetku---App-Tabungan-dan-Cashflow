@@ -100,6 +100,29 @@
   </form>
 </dialog>
 
+<dialog id="buddlg">
+  <form id="budform">
+    <div class="h"><h2 id="budtitle">Anggaran</h2><button type="button" class="x" data-close aria-label="Tutup">✕</button></div>
+    <label>Batas pengeluaran per bulan (Rp)<input id="budamt" class="money" inputmode="numeric" placeholder="0" required></label>
+    <p class="muted" id="budhint"></p>
+    <p class="err" id="buderr" role="alert"></p>
+    <button class="primary">Simpan anggaran</button>
+    <button type="button" class="soft neg" id="budclear" data-act="budclear" style="width:100%;margin-top:8px">Hapus anggaran</button>
+  </form>
+</dialog>
+
+<dialog id="lock" aria-label="Kunci Mizan">
+  <button type="button" class="lx" id="lx" data-act="lockclose" aria-label="Batal" hidden>✕</button>
+  <img class="llogo" src="logo.png" alt="" width="64" height="64">
+  <h2 id="lt"></h2>
+  <p class="muted" id="ls"></p>
+  <div class="seg" id="llen" hidden><button type="button" data-act="locklen" data-v="4">4 digit</button><button type="button" data-act="locklen" data-v="6">6 digit</button></div>
+  <div class="ldots" id="ld" role="status"></div>
+  <p class="err" id="le" role="alert"></p>
+  <div class="lpad" id="lpad"></div>
+  <button type="button" class="soft" id="lforgot" data-act="lockforgot" hidden>Lupa PIN?</button>
+</dialog>
+
 <dialog id="catdlg">
   <form id="catedit">
     <div class="h"><h2>Ubah kategori</h2><button type="button" class="x" data-close aria-label="Tutup">✕</button></div>
@@ -121,6 +144,8 @@
 <script src="speech-parse.js"></script>
 <script src="app.js"></script>
 <script src="voice.js"></script>
+<script src="anggaran.js"></script>
+<script src="keamanan.js"></script>
 <script src="fitur.js"></script>
 </body>
 </html>

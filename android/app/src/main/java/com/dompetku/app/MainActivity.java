@@ -12,6 +12,8 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         // Plugin lokal harus didaftarkan sebelum super.onCreate.
         registerPlugin(MizanSpeechPlugin.class);
+        registerPlugin(MizanSecurityPlugin.class);
+        registerPlugin(MizanBackupPlugin.class);
         super.onCreate(savedInstanceState);
 
         // Tombol back: web layer (window.__mizanBack) menutup dialog/menu/suara lebih dulu.

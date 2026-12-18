@@ -3,8 +3,8 @@
 /* ===== Menu tengah (tombol logo) ===== */
 function closeFab(){$('#fabmenu').classList.remove('on');$('#scrim').classList.remove('on');$('#fabmenu').setAttribute('aria-hidden','true');const f=$('#fab');if(f){f.classList.remove('open');f.setAttribute('aria-expanded','false')}}
 ACTS.fab=()=>{if(Voice.active())return;const m=$('#fabmenu');if(m.classList.contains('on'))return closeFab();m.classList.add('on');$('#scrim').classList.add('on');m.setAttribute('aria-hidden','false');const f=$('#fab');f.classList.add('open');f.setAttribute('aria-expanded','true')};
-ACTS.cam=()=>{$('#camfile').value='';$('#camfile').click()};
-ACTS.gal=()=>{$('#scanfile').value='';$('#scanfile').click()};
+ACTS.cam=()=>{AppLock.holdOff(180);$('#camfile').value='';$('#camfile').click()};
+ACTS.gal=()=>{AppLock.holdOff(180);$('#scanfile').value='';$('#scanfile').click()};
 ACTS.quick=()=>openQuick();
 document.addEventListener('click',e=>{if(e.target.closest('#fabmenu button')||e.target.id=='scrim')closeFab()});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')closeFab()});
@@ -27,7 +27,7 @@ function recNow(id){const r=recs().find(x=>x.id==id);if(!r)return;
  if(recDone(r)&&!confirm(`"${r.name}" sudah dicatat ${r.every=='day'?'hari ini':'bulan ini'}. Catat lagi?`))return;
  const t={id:uid(),type:r.type,amt:r.amt,date:today,note:r.name.slice(0,100),rid:r.id};if(r.type=='expense')t.cat=r.cat;
  db.tx.push(t);persist();const q=$('#quick');if(q.open)q.close();month=today.slice(0,7);render();
- toast(`Tercatat: ${r.name} ${rp(r.amt)}`,()=>{db.tx=db.tx.filter(x=>x.id!=t.id);persist();render()})}
+ const w=budgetWarn(t);toast(`Tercatat: ${r.name} ${rp(r.amt)}${w?' · '+w.text:''}`,()=>{db.tx=db.tx.filter(x=>x.id!=t.id);persist();render()},w?(w.level==2?'bad':'warn'):'ok')}
 function openQuick(){const l=[...recs()].sort((a,b)=>recDone(a)-recDone(b));
  $('#quick').innerHTML=`<div class="h"><h2>Catat cepat</h2><button type="button" class="x" data-close aria-label="Tutup">✕</button></div>`+(l.length?l.map(r=>recRow(r,false)).join('')+`<div class="acts" style="margin-top:12px"><button class="soft" data-view="rec" style="flex:1">Kelola transaksi berulang</button></div>`:'<div class="empty">Belum ada transaksi berulang.<br><button class="primary" data-view="rec">Buat sekarang</button></div>');
  $('#quick').showModal()}
@@ -118,7 +118,7 @@ const SOUNDS=[['default','Bawaan HP'],['mizan_lonceng','Lonceng'],['mizan_dering
 const NDEF={title:'Waktunya catat keuangan',body:'Ada pengeluaran atau pemasukan hari ini? Catat di Mizan yuk.',sound:'default'};
 const notif=()=>({...NDEF,...(db.notif||{})});
 const LN=(m,o={})=>window.Capacitor.nativePromise('LocalNotifications',m,o);
-async function allowNotif(){let p=await LN('checkPermissions');if(p.display!='granted')p=await LN('requestPermissions');
+async function allowNotif(){AppLock.holdOff(60);let p=await LN('checkPermissions');if(p.display!='granted')p=await LN('requestPermissions');
  if(p.display!='granted'){alert('Izin notifikasi belum aktif. Nyalakan di Pengaturan HP > Aplikasi > Mizan > Notifikasi.');return false}return true}
 // Di Android, suara menempel ke "channel", jadi tiap pilihan suara punya channel sendiri.
 async function ensureChannel(s){const id='mizan-rem-'+s,nm=SOUNDS.find(x=>x[0]==s)?.[1]||s,o={id,name:'Pengingat ('+nm+')',description:'Pengingat catat keuangan',importance:s=='silent'?2:4,vibration:s!='silent',visibility:1};
@@ -144,11 +144,13 @@ document.addEventListener('change',e=>{if(e.target.id=='nsound')ACTS.nplay()});
 /* ===== Setelan ===== */
 const menuRow=(ic,label,attr)=>`<button class="mrow" ${attr}><i class="ic">${svg(ICON[ic])}</i><span>${label}</span><i class="chev">${svg(ICON.chev)}</i></button>`;
 function prefView(){const t=themePref(),r=db.rem||[],n=notif(),fs=getFs();return`<div class="stack">
- ${card('Kelola',menuRow('tag','Kategori dan kata kunci','data-view="set"')+menuRow('rec','Transaksi berulang','data-view="rec"')+menuRow('info','Tentang aplikasi','data-view="about"'))}
+ ${card('Kelola',menuRow('tag','Kategori dan kata kunci','data-view="set"')+menuRow('budget','Anggaran per kategori','data-view="bud"')+menuRow('rec','Transaksi berulang','data-view="rec"')+menuRow('info','Tentang aplikasi','data-view="about"'))}
  ${card('Tampilan',`<div class="seg theme">${[['system','Ikut HP'],['light','Terang'],['dark','Gelap']].map(([k,v])=>`<button data-act="theme" data-v="${k}" class="${t==k?'on':''}">${v}</button>`).join('')}</div>`)}
  ${card('Ukuran tulisan',`<div class="fsrow"><span class="muted">A</span><input type="range" id="fs" min="80" max="160" step="5" value="${Math.round(fs*100)}" aria-label="Ukuran tulisan"><span style="font-size:1.4em" class="muted">A</span></div>
   <div class="seg" style="margin-top:10px">${[[.9,'Kecil'],[1,'Normal'],[1.15,'Besar'],[1.3,'Sangat besar']].map(([v,l])=>`<button data-act="fs" data-v="${v}" class="${Math.abs(fs-v)<.01?'on':''}">${l}</button>`).join('')}</div>
   <div class="fsprev"><b>Makan siang</b><span>Hari ini · <em id="fsval">${Math.round(fs*100)}%</em></span><b class="neg">-Rp25.000</b></div>`)}
+ ${AppLock.settingsHtml()}
+ ${Backup.settingsHtml()}
  ${card('Input suara',`<p class="muted" style="margin:0 0 10px">Tahan tombol logo di tengah, bicara, lalu lepas. Contoh: “beli kopi lima belas ribu”, “terima gaji tujuh juta”. Hasilnya selalu ditampilkan dulu untuk kamu cek sebelum disimpan.</p>
   <label class="chk"><input type="checkbox" ${Voice.offlinePref()?'checked':''} data-act="voiceoffline" aria-label="Utamakan pengenalan suara offline"><span>Utamakan pengenalan suara offline<small>Kalau paket bahasa Indonesia offline terpasang di HP, suara diproses di perangkat. Kalau tidak, Android bisa memakai layanan Google lewat internet.</small></span></label>
   <p class="muted" style="margin:10px 0 0">Status: <b id="vstatus">memeriksa…</b></p>`)}
@@ -156,15 +158,16 @@ function prefView(){const t=themePref(),r=db.rem||[],n=notif(),fs=getFs();return
  ${card('Isi dan suara notifikasi',`<form id="notifform"><label>Judul<input id="ntitle" maxlength="60" value="${esc(n.title)}"></label><label>Kalimat pesan<input id="nbody" maxlength="140" value="${esc(n.body)}"></label>
   <label>Suara<div class="inline"><select id="nsound">${SOUNDS.map(([k,v])=>`<option value="${k}" ${n.sound==k?'selected':''}>${v}</option>`).join('')}</select><button type="button" class="soft" data-act="nplay" aria-label="Dengarkan suara" style="padding:0 14px">${svg(ICON.play)}</button></div></label>
   <div class="nprev" id="nprev">${nprev()}</div><div class="acts" style="margin-top:12px"><button class="primary" style="flex:1;margin:0">Simpan</button>${native()?'<button type="button" class="soft" data-act="ntest" style="height:44px">Tes notifikasi</button>':''}</div></form>`)}
- ${card('Backup data',`<p class="muted">Data tersimpan di perangkat ini saja. Backup rutin supaya aman kalau ganti HP atau data browser terhapus.</p><div class="acts"><button class="soft" id="export">Unduh backup</button><button class="soft" id="import">Pulihkan backup</button><input type="file" id="file" accept=".json,application/json" hidden></div><div class="h" style="margin:22px 0 4px"><h2>Coba aplikasinya</h2></div><p class="muted">Isi data contoh di bulan ini, atau hapus semua untuk mulai dari nol.</p><div class="acts"><button class="soft" id="demo">Isi data contoh</button><button class="soft neg" id="wipe">Hapus semua data</button></div>`)}</div>`}
+ ${card('Backup manual',`<p class="muted">Data tersimpan di perangkat ini saja. Backup rutin supaya aman kalau ganti HP atau data browser terhapus.</p><div class="acts"><button class="soft" id="export">Unduh backup</button><button class="soft" id="import">Pulihkan backup</button><input type="file" id="file" accept=".json,application/json" hidden></div><div class="h" style="margin:22px 0 4px"><h2>Coba aplikasinya</h2></div><p class="muted">Isi data contoh di bulan ini, atau hapus semua untuk mulai dari nol.</p><div class="acts"><button class="soft" id="demo">Isi data contoh</button><button class="soft neg" id="wipe">Hapus semua data</button></div>`)}</div>`}
 
 /* ===== Tombol back Android: tutup dulu yang terbuka, baru keluar ===== */
 window.__mizanBack=()=>{
+ if(AppLock.isOpen())return AppLock.back();
  if(Voice.active()){Voice.cancel();return true}
  const ds=[...document.querySelectorAll('dialog[open]')];
  if(ds.length){const d=ds[ds.length-1];if(d.id=='busy')$('#cancel').click();else d.close();return true}
  if($('#fabmenu').classList.contains('on')){closeFab();return true}
- if(['set','rec','about'].includes(view)){view='pref';render();return true}
+ if(['set','rec','about','bud'].includes(view)){view='pref';render();return true}
  if(view!='home'){view='home';render();return true}
  return false};
 new MutationObserver(()=>{const e=$('#vstatus');if(e&&e.textContent=='memeriksa…')Voice.status().then(t=>{const x=$('#vstatus');if(x)x.textContent=t})}).observe($('#view'),{childList:true});
@@ -172,5 +175,5 @@ new MutationObserver(()=>{const e=$('#vstatus');if(e&&e.textContent=='memeriksa�
 /* ===== Boot ===== */
 for(const[k,v]of[['cam','cam'],['gal','gal'],['pen','pen'],['rec','rec'],['mic','mic']])$('#ic-'+k).innerHTML=svg(ICON[v]);
 applyTheme();
-load().then(ok=>{if(ok){render();if(db.rem?.length)syncReminders()}setTimeout(()=>$('#splash')?.classList.add('gone'),ok?1400:0)});
+load().then(ok=>{if(ok){AppLock.init();render();if(db.rem?.length)syncReminders();setTimeout(()=>Backup.maybe(),4000)}setTimeout(()=>$('#splash')?.classList.add('gone'),ok?1400:0)});
 if('serviceWorker' in navigator&&!window.Capacitor?.isNativePlatform?.()&&location.protocol!='file:')navigator.serviceWorker.register('sw.js');
