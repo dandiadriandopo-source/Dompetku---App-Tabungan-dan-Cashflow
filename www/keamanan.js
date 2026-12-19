@@ -153,7 +153,7 @@ const AppLock=(()=>{
   if(cfg())lockNow();   // tampilkan kunci dulu (isi tidak sempat terlihat), sidik jari menyusul
   else bioCheck().then(()=>{if(view=='pref')render()});
  }
- return{init,holdOff,settingsHtml,isOpen:()=>el('lock').open,back:()=>{if(S.cancelable){ACTS.lockclose();return true}return false},cfgOn:()=>!!cfg()};
+ return{init,applySecure,holdOff,settingsHtml,isOpen:()=>el('lock').open,back:()=>{if(S.cancelable){ACTS.lockclose();return true}return false},cfgOn:()=>!!cfg()};
 })();
 
 const Backup=(()=>{

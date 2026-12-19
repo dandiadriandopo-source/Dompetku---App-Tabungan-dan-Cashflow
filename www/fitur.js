@@ -175,5 +175,8 @@ new MutationObserver(()=>{const e=$('#vstatus');if(e&&e.textContent=='memeriksaâ
 /* ===== Boot ===== */
 for(const[k,v]of[['cam','cam'],['gal','gal'],['pen','pen'],['rec','rec'],['mic','mic']])$('#ic-'+k).innerHTML=svg(ICON[v]);
 applyTheme();
-load().then(ok=>{if(ok){AppLock.init();render();if(db.rem?.length)syncReminders();setTimeout(()=>Backup.maybe(),4000)}setTimeout(()=>$('#splash')?.classList.add('gone'),ok?1400:0)});
+// Urutan buka: splash (1,4 dtk) -> layar kunci muncul tepat saat splash memudar -> isi. Isi tidak pernah terlihat di antaranya.
+load().then(ok=>{
+ if(ok){AppLock.applySecure();render();if(db.rem?.length)syncReminders();setTimeout(()=>Backup.maybe(),4000)}
+ setTimeout(()=>{if(ok)AppLock.init();$('#splash')?.classList.add('gone')},ok?1400:0)});
 if('serviceWorker' in navigator&&!window.Capacitor?.isNativePlatform?.()&&location.protocol!='file:')navigator.serviceWorker.register('sw.js');

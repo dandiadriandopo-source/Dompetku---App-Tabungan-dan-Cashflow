@@ -14,6 +14,10 @@ Konteks:
 - Desain: #2563eb, background #f4f5f8, kartu putih radius 19px, pill. UI bahasa Indonesia. Ikon: SVG inline satu gaya (garis 1.7, ujung bulat) di objek `ICON` di app.js. Di HP: tab bawah 4 item + tombol logo di tengah yang membuka popup (Foto struk, Scan dari galeri, Catat manual, Transaksi berulang). Di desktop: nav teks di header.
 - Catatan: `prompt()` bawaan WebView Capacitor tidak mengisi nilai awal, jadi jangan dipakai untuk edit. Pakai dialog sendiri (contoh: `#catdlg`).
 
+Status v1.4.1 (versionCode 7):
+- [x] Logo baru (cincin + titik, #2761e9) menggantikan logo lama di SEMUA tempat: www/logo.png, logo-white.png (tombol tengah), icon-192/512, play-store/icon-512, mipmap launcher (legacy, round, adaptive foreground), splash semua densitas, dan ikon notifikasi monokrom `ic_stat_icon_config_sample` (+ `smallIcon` di capacitor.config.json). Sumber asli: JPEG 2048px, diekstrak ke alpha PNG lewat kanal merah.
+- [x] Urutan buka: splash web 1,4 dtk -> layar kunci muncul saat splash memudar (AppLock.init dipanggil dari boot di fitur.js, bukan langsung setelah load)
+
 Status v1.4 (versionCode 6):
 - [x] Anggaran per kategori + total (riwayat per bulan, amt 0 = dihapus mulai bulan itu), bar hijau/kuning/merah, peringatan toast saat transaksi BARU melewati 80%/100%, kartu di Dashboard, halaman `bud`
 - [x] Kunci PIN 4/6 digit (PBKDF2 120k, disimpan di localStorage `mizan-lock`, TIDAK di db/backup), sidik jari via plugin `MizanSecurity` (framework BiometricPrompt, Android 9+), lockout bertahap setelah 5x salah, kunci otomatis (langsung/30dtk/1/5 menit) + penutup logo di recents, `AppLock.holdOff(detik)` supaya kamera/izin/share tidak memicu kunci, opsi FLAG_SECURE, Lupa PIN = hapus data (ketik HAPUS)
