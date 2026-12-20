@@ -53,3 +53,9 @@ Catatan: mulai versi 1.1, APK debug memakai kunci tetap (`android/app/debug.keys
 - **Kunci PIN**: Setelan > Keamanan > Aktifkan kunci PIN (4 atau 6 digit). Sidik jari bisa diaktifkan setelahnya, PIN tetap jadi cadangan. Lupa PIN tidak bisa dipulihkan: satu-satunya jalan adalah menghapus data lalu memulihkan dari backup.
 - **Backup otomatis**: Setelan > Backup otomatis > Pilih folder backup (pilih folder yang bisa kamu akses dari komputer / Google Drive). Cek sesekali bahwa file `mizan-auto-...json` benar-benar muncul di sana.
 - Pengaturan kunci dan backup tidak ikut file backup; setelah memulihkan di HP baru, atur ulang PIN.
+
+## G. Periode, grafik, dompet, notifikasi (v1.5)
+- **Periode**: ketuk tanggal di atas Dashboard (Bulan ini, 3 bulan, Tahun ini, rentang bebas). Grafik, ringkasan, dan daftar transaksi ikut. “Bandingkan” menampilkan ▲▼ terhadap periode sebelumnya.
+- **Grafik**: pilih mode lewat tab di atas grafik (Saldo, Batang, Kumulatif, Kalender; Bar, Donut, Treemap). Ketuk kategori untuk menyorot, ketuk lagi untuk melihat transaksinya.
+- **Dompet**: Setelan > Dompet & saldo. Isi “Saldo sekarang” dan Mizan menghitung sisanya. Pindah uang antar dompet pakai “Pindahkan saldo” (bukan transaksi biasa, jadi tidak mengubah pemasukan/pengeluaran).
+- **Usulan dari notifikasi**: Setelan > Catat otomatis dari notifikasi > Aktifkan, lalu aktifkan akses notifikasi untuk Mizan di layar Android yang terbuka dan centang aplikasi bank/e-wallet. Kalau notifikasi sebuah aplikasi tidak muncul, tambahkan nama paketnya manual. Beberapa merek HP mematikan layanan latar belakang: kecualikan Mizan dari penghemat baterai.
